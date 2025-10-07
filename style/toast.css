@@ -1,0 +1,56 @@
+:root {
+    --main_color: #111111;
+    --main_font: 'Poppins', sans-serif;
+    --oi_color: #F79221;
+}
+
+/* Base component styling */
+toast-notification {
+    width: 320px;
+    display: flex;
+    gap: 10px;
+    opacity: 0;
+    border-radius: 8px;
+    padding: 15px;
+    /* padding-top: 0px; */
+    position: fixed;
+    z-index: 999;
+    /* Make sure the it's on top of everything */
+    bottom: 24px;
+    transition: opacity 0.25s;
+    /* Fade in and out */
+    left: 50%;
+    transform: translateX(-50%);
+    /* Horizontally center it on the page */
+    height: auto;
+    border: 2px solid var(--oi_color);
+    background: var(--main_color);
+    color: white;
+}
+
+/* Set opacity when set as visible in the attribute module  */
+toast-notification[am-visible~=true] {
+    opacity: 1;
+}
+
+/* Add space for the 'x' to dismiss a dismissible Toast  */
+toast-notification[am-dismissible] {
+    padding-right: 32px;
+    pointer-events: none;
+    /* Disable pointer events on the Toast; we only want the 'x' to be clickable */
+}
+
+/* Configure the 'x' to dismiss the Toast */
+toast-notification[am-dismissible]:after {
+    position: absolute;
+    content: '✕';
+    text-align: center;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    pointer-events: all;
+    /* Allow pointer events only on the 'x' */
+}
+
+@media (max-width:700px) {}

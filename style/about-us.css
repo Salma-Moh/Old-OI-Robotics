@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka&family=Poppins:wght@700&display=swap');
+
+:root {
+    --main_color: #111111;
+    --main_font: 'Poppins', sans-serif;
+    --oi_color: #F79221;
+}
+
+body {
+    overflow: hidden;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    text-align: center;
+    font-size: 45px;
+}
+
+main {
+    padding-left: 2%;
+    padding-right: 2%;
+    margin-top: 10px;
+    display: flex;
+    gap: 10%;
+}
+
+section {
+    text-align: right;
+    width: 50%;
+}
+
+section img {
+    padding-top: 20px;
+    width: 100%;
+}
+
+.txt {
+    text-align: left;
+    width: 70%;
+}
+
+.txt p {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 50px;
+    text-transform: uppercase;
+    color: var(--oi_color);
+}
+
+@media (max-width:1326px) {
+    .txt p {
+        font-size: 25px !important;
+    }
+}
+
+@media (max-width:1255px) {
+    .txt p {
+        font-size: 20px !important;
+    }
+
+}
+
+@media (max-width:1111.9px) {
+    .txt p {
+        line-height: 40px;
+    }
+}
+
+@media (max-width:1024.9px) {
+    main {
+        flex-direction: column;
+    }
+
+    section,
+    .txt {
+        text-align: center;
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 35px;
+    }
+}
+
+@media (max-width:700px) {
+    body {
+        overflow: visible;
+    }
+}
+
+@media (max-width:425.9px) {
+    section img {
+        width: 100%;
+    }
+
+    .txt p {
+        font-size: 15px !important;
+    }
+
+    h1 {
+        font-size: 30px !important;
+    }
+}

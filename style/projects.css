@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka&family=Poppins:wght@700&display=swap');
+
+:root {
+    --main_color: #111111;
+    --main_font: 'Poppins', sans-serif;
+    --oi_color: #F79221;
+}
+
+toast-notification {
+    width: 256px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+main {
+    margin-top: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+}
+
+main>h1 {
+    font-size: 45px;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 70px;
+}
+
+.card {
+    width: 300px;
+    /* height: 100px; */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    perspective: 2500px;
+}
+
+.cover-image {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    padding: 30px;
+    border: 2px solid var(--oi_color);
+    border-radius: 18px;
+    height: 180px;
+    object-fit: cover;
+    -webkit-border-radius: 18px;
+    -moz-border-radius: 18px;
+    -ms-border-radius: 18px;
+    -o-border-radius: 18px;
+}
+
+.cover-image h1 {
+    color: var(--oi_color);
+}
+
+.wrapper {
+    text-align: center;
+    transition: all 0.5s;
+    width: 100%;
+    z-index: -1;
+}
+
+.card:hover .wrapper {
+    transform: perspective(900px) translateY(-5%) rotateX(25deg) translateZ(0);
+    box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+    -webkit-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+    -moz-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+}
+
+.wrapper::before,
+.wrapper::after {
+    content: "";
+    opacity: 0;
+    width: 100%;
+    height: 80px;
+    transition: all 0.5s;
+    position: absolute;
+    left: 0;
+}
+
+.wrapper::before {
+    top: 0;
+    height: 100%;
+    width: 100%;
+    background-image: linear-gradient(to top,
+            transparent 46%,
+            rgba(12, 13, 19, 0.5) 68%,
+            rgba(12, 13, 19) 97%);
+}
+
+.wrapper::after {
+    bottom: 0;
+    opacity: 1;
+    /* background-image: linear-gradient(to bottom,
+            transparent 46%,
+            rgba(12, 13, 19, 0.5) 68%,
+            rgba(12, 13, 19) 97%); */
+}
+
+.card:hover .wrapper::before,
+.wrapper::after {
+    opacity: 1;
+}
+
+.card:hover .cover-image p {
+    opacity: 0;
+    transition: 0.2s;
+    -webkit-transition: 0.2s;
+    -moz-transition: 0.2s;
+    -ms-transition: 0.2s;
+    -o-transition: 0.2s;
+}
+
+.card:hover .wrapper::after {
+    height: 120px;
+}
+
+.title {
+    width: 100%;
+    transition: transform 0.5s;
+}
+
+.card:hover .title {
+    transform: translate3d(0%, -50px, 100px);
+    -webkit-transform: translate3d(0%, -50px, 100px);
+    -moz-transform: translate3d(0%, -50px, 100px);
+    -ms-transform: translate3d(0%, -50px, 100px);
+    -o-transform: translate3d(0%, -50px, 100px);
+}
+
+.character {
+    width: 80%;
+    height: 180px;
+    opacity: 0;
+    transition: all 0.5s;
+    position: absolute;
+    z-index: -1;
+}
+
+.card:hover .character {
+    opacity: 1;
+    transform: translate3d(0%, -30%, 100px);
+}
+
+@media (max-width:1024.9px) {
+    main>h1 {
+        font-size: 35px;
+    }
+
+    .cover-image h1 {
+        font-size: 25px;
+    }
+
+    .cover-image p {
+        font-size: 17px;
+    }
+}
+
+@media(min-width: 614.9px) and (max-width:992px) {
+    body {
+        margin: 0px !important;
+    }
+
+    header {
+        margin: 25px;
+        margin-left: 35px;
+        margin-right: 35px;
+    }
+
+    main {
+        gap: 60px;
+    }
+
+    .cards {
+        gap: 25px;
+        row-gap: 70px;
+    }
+}
+
+@media (max-width:614px) {
+    .card {
+        margin: auto;
+        width: 80%;
+    }
+}

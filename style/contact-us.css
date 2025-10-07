@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@700&family=Poppins:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka&family=Poppins:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka&family=Poppins:wght@700&family=Titillium+Web&display=swap');
+
+:root {
+    --main_color: #111111;
+    --main_font: 'Poppins', sans-serif;
+    --oi_color: #F79221;
+}
+
+body {
+    overflow: hidden;
+}
+
+main {
+    display: flex;
+}
+
+section {
+    margin-top: 70px;
+    width: 50%;
+    text-align: right;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    margin-top: 40px;
+    padding: 0 40px;
+    box-sizing: border-box;
+}
+
+form .txt_field {
+    position: relative;
+    border-bottom: 2px solid #adadad;
+    margin: 30px 0;
+}
+
+.txt_field input {
+    width: 100%;
+    padding: 0 5px;
+    height: 40px;
+    font-size: 16px;
+    border: none;
+    background: none;
+    outline: none;
+}
+
+.txt_field label {
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    color: #adadad;
+    transform: translateY(-50%);
+    font-size: 16px;
+    pointer-events: none;
+    transition: .5s;
+}
+
+.txt_field span::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--oi_color);
+    transition: .5s;
+}
+
+.txt_field input:focus~label,
+.txt_field input:valid~label {
+    top: -5px;
+    color: var(--oi_color);
+}
+
+.txt_field input:focus~span::before,
+.txt_field input:valid~span::before {
+    width: 100%;
+}
+
+.name {
+    width: 50%;
+}
+
+.email {
+    width: 75%;
+}
+
+input[type="submit"] {
+    font-family: var(--main_font);
+    width: 250px;
+    height: 50px;
+    border: 0;
+    background: var(--oi_color);
+    border-radius: 25px;
+    font-size: 18px;
+    color: #e9f4fb;
+    cursor: pointer;
+    outline: none;
+    transition: .5s;
+}
+
+input[type="submit"]:hover {
+    background: #cb7819;
+    border-color: var(--oi_color);
+    transition: .5s;
+}
+
+.send {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.social {
+    display: flex;
+    gap: 20px;
+}
+
+i {
+    width: 13px;
+    height: 13px;
+    padding: 10px;
+    font-size: 15px;
+    display: flex;
+    text-align: center;
+    align-items: center;
+    border-radius: 50%;
+    border: 1px solid;
+    transition: .5s;
+}
+
+i:hover {
+    transition: .5s;
+    color: var(--oi_color);
+    border: 1px solid var(--oi_color);
+}
+
+iframe {
+    width: 82%;
+    height: 450px;
+}
+
+@media screen and (max-width: 768px) {
+    form .txt_field {
+        margin: 20px 0;
+    }
+
+    body {
+        overflow: visible;
+    }
+
+    main {
+        flex-direction: column;
+    }
+
+    .top {
+        margin-top: 0px;
+    }
+
+    section {
+        margin-top: 30px;
+        width: 100%;
+    }
+
+    form {
+        margin-top: 0px;
+        padding: 0 0px;
+    }
+
+    iframe {
+        width: 100%;
+        height: 400px;
+    }
+
+    input[type="submit"] {
+        width: 150px;
+        height: 50px;
+    }
+}
+
+@media screen and (max-width: 426px) {
+    form .txt_field {
+        margin: 15px 0;
+    }
+
+    main {
+        flex-direction: column;
+    }
+
+    .top {
+        margin-top: 0px;
+    }
+
+    section {
+        margin-top: 30px;
+        width: 100%;
+    }
+
+    form {
+        margin-top: 0px;
+        padding: 0 0px;
+    }
+
+    iframe {
+        width: 100%;
+        height: 300px;
+    }
+
+    input[type="submit"] {
+        width: 130px;
+        height: 50px;
+    }
+}
